@@ -8,8 +8,10 @@ interface Props {
   image?: string; // path under public/, e.g. /work/foo.png
   github?: string;
   demo?: string;
+  demoLabel?: string;
+  video?: string;
 }
-const { title, description, tags, image, github, demo } = Astro.props;
+const { title, description, tags, image, github, demo, demoLabel = 'Demo', video } = Astro.props;
 ---
 
 <article class="project card">
@@ -26,8 +28,13 @@ const { title, description, tags, image, github, demo } = Astro.props;
         </a>
       )}
       {demo && demo !== '#' && (
-        <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`${title} live demo`}>
-          <Icon name="lucide:external-link" /> Demo
+        <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`${title}: ${demoLabel}`}>
+          <Icon name="lucide:external-link" /> {demoLabel}
+        </a>
+      )}
+      {video && (
+        <a href={video} target="_blank" rel="noopener noreferrer" aria-label={`${title} video tutorial`}>
+          <Icon name="lucide:play" /> Tutorial
         </a>
       )}
     </div>
@@ -50,11 +57,13 @@ const { title, description, tags, image, github, demo } = Astro.props;
   .media-fallback { display: grid; place-items: center; height: 100%; background: radial-gradient(circle at 50% 40%, var(--accent-glow), transparent 70%); }
   .media-fallback [data-icon] { width: 42px; height: 42px; color: var(--accent); opacity: 0.55; }
   .project-links {
-    position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 0.6rem;
+    position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 0.5rem;
     padding: 0.9rem; opacity: 0; background: linear-gradient(0deg, rgba(3,6,5,0.92), transparent 65%);
     transition: opacity var(--dur) var(--ease);
   }
   .project:hover .project-links, .project:focus-within .project-links { opacity: 1; }
+  /* Touch screens can't hover, so the links are always shown there. */
+  @media (hover: none) { .project-links { opacity: 1; } }
   .project-links a {
     display: inline-flex; align-items: center; gap: 0.4rem;
     font-family: var(--font-mono); font-size: 0.8rem;
@@ -62,7 +71,7 @@ const { title, description, tags, image, github, demo } = Astro.props;
     background: var(--panel); border: 1px solid var(--border); color: var(--text);
   }
   .project-links a:hover { border-color: var(--accent-line); color: var(--accent); }
-  .project-links [data-icon] { width: 15px; height: 15px; }
+  .project-links [data-icon] { width: 15px; height: 15px; flex: none; }
   .project-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
   .project-body h3 { font-size: 1.15rem; }
   .project-body p { color: var(--text-dim); font-size: 0.9rem; margin-top: 0.5rem; flex: 1; }

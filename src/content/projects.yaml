@@ -1,14 +1,20 @@
 # =============================================================================
 # WORK · Projects.  image = a file in public/work/ (just drop a PNG/JPG there
-# and reference its path). github/demo are optional links.
+# and reference its path). github/demo/video are optional links
+# (demoLabel renames the "Demo" button).
 # =============================================================================
 
 - id: pcb-life-manager
   title: PakCyberbot Life Manager
   description: >-
-    Vibe Coded desktop and APK app but designed by me for managing tasks, files, books, budgets, and more. 
-  tags: [React Native, Capacitor, Task Manager, Productivity]
-  image: /work/pcblifemanager.png
+    A free app for Windows and Android that keeps goals, calendar, daily
+    routine, money, habits, notes, books and mind maps in one place. No account,
+    and the data stays on your own device. Designed by me, vibe coded with AI.
+  tags: [Electron, React, TypeScript, Capacitor, SQLite, Windows, Android]
+  image: /work/life-manager.webp
+  demo: https://pakcyberbot.com/PakCyberbot-Life-Manager/
+  demoLabel: Website
+  video: https://youtu.be/huYh2clBvJs
   github: https://github.com/PakCyberbot/PakCyberbot-Life-Manager
   featured: true
 

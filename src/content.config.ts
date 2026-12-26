@@ -78,6 +78,8 @@ const projects = defineCollection({
     image: z.string().optional(),
     github: z.string().optional(),
     demo: z.string().optional(),
+    demoLabel: z.string().optional(), // button text, "Demo" if left out
+    video: z.string().optional(),
     featured: z.boolean().default(false),
   }),
 });

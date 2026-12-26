@@ -24,7 +24,7 @@ export default defineConfig({
           'network', 'award', 'trophy', 'external-link', 'arrow-right',
           'arrow-up-right', 'arrow-left', 'flag', 'file-code-2', 'graduation-cap', 'mail',
           'menu', 'x', 'calendar', 'clock', 'tag', 'chevron-right',
-          'chevron-up', 'rss', 'folder-git-2', 'star', 'crosshair',
+          'chevron-up', 'rss', 'folder-git-2', 'play', 'star', 'crosshair',
           'fingerprint', 'lock', 'radar', 'book-open', 'list', 'copy',
           'check', 'circle-user', 'globe', 'hash', 'mic', 'briefcase', 'youtube', 'users',
         ],
